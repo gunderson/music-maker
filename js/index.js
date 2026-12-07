@@ -51,14 +51,15 @@ define(function (require, exports, module){
 			$("#click-to-start").show();
 			if (window.ontouchstart !== undefined){
 				settings.vis = false;
-				document.querySelector("#click-to-start").addEventListener("click", function(){
-					Klang.initIOS();
-					ready()
-				});
-			} else {
-				ready();
 			}
-			
+			// Browsers block audio until a gesture. The existing overlay is that gesture.
+			var started = false;
+			document.querySelector("#click-to-start").addEventListener("click", function(){
+				if (started) return;
+				started = true;
+				Klang.initIOS();
+				ready();
+			});
 		});
 		window.onresize = onResize;
 	}
