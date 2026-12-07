@@ -3,18 +3,11 @@ require.config({
     waitSeconds: 200,
 	paths: {
 
-		"jquery": "../bower_components/jquery/dist/jquery.min",
+		"jquery": "../bower_components/jquery/dist/jquery",
 		"lodash": "../bower_components/lodash/dist/lodash.min",
-		"TweenMax": "../bower_components/greensock/src/minified/TweenMax.min",
-		"Klang": "http://klangfiles.s3.amazonaws.com/uploads/projects/l1Aoa/klang"
+		"TweenMax": "../bower_components/greensock/src/uncompressed/TweenMax",
+		"Klang": "klang"
 
-	},
-	shim:{
-		"Klang" : {
-			exports:"Klang",
-			deps:[
-			]
-		}
 	}
 
 	// This will help with cache issues related to development.
